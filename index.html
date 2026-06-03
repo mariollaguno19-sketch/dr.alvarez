@@ -1219,99 +1219,6 @@
     background-size: 180px;
   }
 
-  /* ============================================================
-     SIDE NAV BAR
-  ============================================================ */
-  .side-nav {
-    position: fixed;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 90;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    background: rgba(10,10,10,0.55);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.07);
-    padding: 8px 6px;
-  }
-  .side-nav-up,
-  .side-nav-down {
-    width: 26px;
-    height: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: color 0.25s, background 0.25s;
-    flex-shrink: 0;
-    border-radius: 2px;
-  }
-  .side-nav-up:hover,
-  .side-nav-down:hover { color: var(--gold); background: var(--gold-dim); }
-  .side-nav-up:active,
-  .side-nav-down:active { transform: scale(0.88); }
-
-  .side-nav-divider {
-    width: 1px;
-    height: 6px;
-    background: rgba(255,255,255,0.1);
-    margin: 2px 0;
-  }
-
-  .side-nav-dots {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 0;
-  }
-  .side-dot-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    cursor: pointer;
-    width: 20px;
-    height: 20px;
-  }
-  .side-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.2);
-    transition: background 0.3s, transform 0.3s, width 0.3s, height 0.3s;
-  }
-  .side-dot.active {
-    background: var(--gold);
-    width: 7px;
-    height: 7px;
-    box-shadow: 0 0 7px rgba(201,168,76,0.7);
-  }
-  .side-dot-label {
-    position: absolute;
-    right: 28px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--white);
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateX(6px);
-    transition: opacity 0.2s, transform 0.2s;
-    pointer-events: none;
-    background: var(--dark-2);
-    padding: 4px 10px;
-    border: 1px solid var(--gold-border);
-  }
-  .side-dot-wrap:hover .side-dot-label { opacity: 1; transform: translateX(0); }
-  .side-dot-wrap:hover .side-dot { background: var(--gold-light); transform: scale(1.3); }
-
-  @media (max-width: 1100px) { .side-nav { display: none; } }
-
 
   /* ============================================================
      IMAGE PLACEHOLDERS
@@ -1347,28 +1254,6 @@
 <!-- Grain -->
 <div class="grain" aria-hidden="true"></div>
 
-
-<!-- Side Navigation Bar -->
-<nav class="side-nav" id="sideNav" aria-label="Navegación lateral">
-  <button class="side-nav-up" id="sideUp" aria-label="Sección anterior">
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
-  <div class="side-nav-divider"></div>
-  <div class="side-nav-dots" id="sideNavDots">
-    <div class="side-dot-wrap" data-target="hero"><div class="side-dot active"></div><span class="side-dot-label">Inicio</span></div>
-    <div class="side-dot-wrap" data-target="sobre"><div class="side-dot"></div><span class="side-dot-label">Sobre mí</span></div>
-    <div class="side-dot-wrap" data-target="procedimientos"><div class="side-dot"></div><span class="side-dot-label">Procedimientos</span></div>
-    <div class="side-dot-wrap" data-target="comparativa"><div class="side-dot"></div><span class="side-dot-label">¿Cuál es el tuyo?</span></div>
-    <div class="side-dot-wrap" data-target="faq"><div class="side-dot"></div><span class="side-dot-label">FAQ</span></div>
-    <div class="side-dot-wrap" data-target="testimonios"><div class="side-dot"></div><span class="side-dot-label">Testimonios</span></div>
-    <div class="side-dot-wrap" data-target="antesdespues"><div class="side-dot"></div><span class="side-dot-label">Resultados</span></div>
-    <div class="side-dot-wrap" data-target="contacto"><div class="side-dot"></div><span class="side-dot-label">Contacto</span></div>
-  </div>
-  <div class="side-nav-divider"></div>
-  <button class="side-nav-down" id="sideDown" aria-label="Siguiente sección">
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-  </button>
-</nav>
 
 <!-- ============================================================
      NAV
@@ -2366,60 +2251,6 @@
       window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
     });
   });
-
-  /* ---- SIDE NAV BAR ---- */
-  const sections = ['hero','sobre','procedimientos','comparativa','faq','testimonios','antesdespues','contacto'];
-  const sideDots = document.querySelectorAll('.side-dot-wrap');
-  const sideUp = document.getElementById('sideUp');
-  const sideDown = document.getElementById('sideDown');
-  let currentSection = 0;
-
-  function getActiveSectionIndex() {
-    let active = 0;
-    sections.forEach((id, i) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.5) active = i;
-    });
-    return active;
-  }
-
-  function updateSideNav() {
-    const idx = getActiveSectionIndex();
-    currentSection = idx;
-    sideDots.forEach((dot, i) => {
-      dot.querySelector('.side-dot').classList.toggle('active', i === idx);
-    });
-
-  }
-
-  window.addEventListener('scroll', updateSideNav, { passive: true });
-  updateSideNav();
-
-  sideDots.forEach((wrap, i) => {
-    wrap.addEventListener('click', () => {
-      const target = document.getElementById(wrap.dataset.target);
-      if (target) {
-        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-      }
-    });
-  });
-
-  sideUp.addEventListener('click', () => {
-    const prev = Math.max(0, currentSection - 1);
-    const target = document.getElementById(sections[prev]);
-    if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-  });
-
-  sideDown.addEventListener('click', () => {
-    const next = Math.min(sections.length - 1, currentSection + 1);
-    const target = document.getElementById(sections[next]);
-    if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-  });
-
-
-
 </script>
 </body>
 </html>
